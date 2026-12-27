@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#3c1a5c">
+<title>Potência • Ministério Infantil</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app-root">
+  <!-- HEADER -->
+  <header id="header-app" class="app-header" style="display:none;">
+    <div class="header-brand">
+      <img src="icon.svg" alt="Potência" class="header-logo">
+      <div>
+        <h1>Potência</h1>
+        <span class="sub">Ministério Infantil</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="user-badge" id="user-badge-container">
+        <div class="badge-left">
+          <span class="badge-dot"></span>
+          <span id="usuario-nome">Usuário</span>
+        </div>
+        <span id="usuario-badge">MONITOR</span>
+      </div>
+      <div class="header-controls">
+        <button class="theme-toggle" onclick="alternarTema()" aria-label="Alternar tema">🌙</button>
+        <button class="btn-logout" onclick="fazerLogout()">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- LOGIN -->
+  <div id="tela-login" class="tela ativa">
+    <div class="login-card">
+      <div class="logo-wrap"><img src="icon.svg" alt="Potência" class="logo-lg"></div>
+      <h2>Potência</h2>
+      <p>Ministério Infantil • Controle de Pontuação</p>
+      <div class="form-group">
+        <label>Nome de usuário</label>
+        <input type="text" id="login-nome" placeholder="Digite seu nome" maxlength="50">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="fazerLogin()">Entrar no Sistema</button>
+    </div>
+  </div>
+
+  <!-- SENHA JOAB -->
+  <div id="tela-senha" class="tela">
+    <div class="login-card">
+      <div class="lock-wrap"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+      <h2>Superadministrador</h2>
+      <p>Apenas o usuário JOAB possui acesso. Digite a senha.</p>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" id="senha-joab" placeholder="••••••••" maxlength="20">
+      </div>
+      <button class="btn btn-primary btn-full" onclick="verificarSenha()">Liberar Acesso</button>
+      <button class="btn btn-outline btn-full" onclick="fazerLogout()">Cancelar</button>
+    </div>
+  </div>
+
+  <!-- INICIAL -->
+  <div id="tela-inicial" class="tela">
+    <div class="main-content">
+      <div class="intro">
+        <h2>Grupos e Gestão</h2>
+        <p>Selecione uma faixa etária para lançar potências</p>
+      </div>
+      <div class="grid">
+        <button class="card-btn g1-5" onclick="abrirGrupo('1-5')">
+          <span class="emoji">👶</span>
+          <div><strong>Criança 1–5 anos</strong><br><small>Berçário e Maternal</small></div>
+          <span class="arrow">▶</span>
+        </button>
+        <button class="card-btn g6-9" onclick="abrirGrupo('6-9')">
+          <span class="emoji">🧒</span>
+          <div><strong>Criança 6–9 anos</strong><br><small>Turma intermediária</small></div>
+          <span class="arrow">▶</span>
+        </button>
+        <button class="card-btn g10-12" onclick="abrirGrupo('10-12')">
+          <span class="emoji">👦</span>
+          <div><strong>Criança 10–12 anos</strong><br><small>Pré-adolescentes</small></div>
+          <span class="arrow">▶</span>
+        </button>
+        <button class="card-btn g-admin" onclick="abrirAdmin()">
+          <span class="emoji">⚙️</span>
+          <div><strong>Administrativo</strong><br><small>Resumo e relatórios</small></div>
+          <span class="arrow">▶</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRUPO -->
+  <div id="tela-grupo" class="tela">
+    <div class="screen-header">
+      <button class="btn-back" onclick="voltarInicio()">← Voltar</button>
+      <h2 id="titulo-grupo">Criança</h2>
+    </div>
+    <div class="screen-body">
+      <table id="tabela-criancas">
+        <thead><tr><th>Nome</th><th>Idade</th><th>Potências</th><th>Ação</th></tr></thead>
+        <tbody id="corpo-tabela"></tbody>
+      </table>
+      <div id="mensagem-vazia" class="empty">
+        <div class="emoji">👦👧</div>
+        <h3>Nenhuma criança cadastrada</h3>
+        <p>Toque em + para adicionar.</p>
+      </div>
+    </div>
+    <button class="fab" onclick="abrirPopupCrianca()">+</button>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="tela-admin" class="tela">
+    <div class="screen-header">
+      <button class="btn-back" onclick="voltarInicio()">← Voltar</button>
+      <h2>Administrativo</h2>
+    </div>
+    <div class="screen-body">
+      <div class="kpi-grid">
+        <div class="kpi"><span class="label">Total Crianças</span><span class="valor" id="stat-total">0</span></div>
+        <div class="kpi gold"><span class="label">Total Potências</span><span class="valor" id="stat-potencias">0</span></div>
+        <div class="kpi"><span class="label">Grupo 1-5</span><span class="valor" id="stat-g1">0</span></div>
+        <div class="kpi"><span class="label">Grupo 6-9</span><span class="valor" id="stat-g2">0</span></div>
+        <div class="kpi"><span class="label">Grupo 10-12</span><span class="valor" id="stat-g3">0</span></div>
+      </div>
+
+      <div class="card">
+        <h3>Ações Rápidas</h3>
+        <button class="btn btn-outline btn-full" onclick="exportarDados()">📥 Exportar Dados</button>
+        <button class="btn btn-outline btn-full" onclick="gerarRelatorio()">📄 Gerar Relatório</button>
+        <button class="btn btn-danger btn-full" id="btn-limpar-admin" onclick="resetarTodosDados()">🗑️ Limpar Todos os Dados</button>
+      </div>
+
+      <div class="card">
+        <h3>Gerenciar Usuários</h3>
+        <div class="form-row">
+          <input type="text" id="input-novo-usuario" placeholder="Nome do usuário">
+          <select id="select-perfil-novo">
+            <option value="monitor">Monitor</option>
+            <option value="administrador">Administrador</option>
+          </select>
+          <button class="btn btn-primary btn-sm" onclick="adicionarUsuario()">Adicionar</button>
+        </div>
+        <div id="lista-usuarios"></div>
+      </div>
+
+      <div class="card" id="card-config-potencia" style="display:none;">
+        <h3>Configurar Itens de Potência</h3>
+        <p class="sub">Apenas Superadministrador pode gerenciar os itens</p>
+        <div class="config-toggle">
+          <button class="btn btn-outline btn-sm" id="cfg-add" onclick="toggleConfig('adicionar')">Adicionar</button>
+          <button class="btn btn-outline btn-sm" id="cfg-rem" onclick="toggleConfig('retirar')">Retirar</button>
+        </div>
+        <div id="lista-itens-config"></div>
+      </div>
+
+      <h3 class="rel-title">Relatório por Grupo</h3>
+      <div class="grupo-relatorio" id="relatorio-1-5">
+        <h4>Grupo 1–5 anos</h4>
+        <table class="tabela-relatorio"><thead><tr><th>Nome</th><th>Idade</th><th>Potências</th></tr></thead><tbody id="tbody-1-5"></tbody></table>
+      </div>
+      <div class="grupo-relatorio" id="relatorio-6-9">
+        <h4>Grupo 6–9 anos</h4>
+        <table class="tabela-relatorio"><thead><tr><th>Nome</th><th>Idade</th><th>Potências</th></tr></thead><tbody id="tbody-6-9"></tbody></table>
+      </div>
+      <div class="grupo-relatorio" id="relatorio-10-12">
+        <h4>Grupo 10–12 anos</h4>
+        <table class="tabela-relatorio"><thead><tr><th>Nome</th><th>Idade</th><th>Potências</th></tr></thead><tbody id="tbody-10-12"></tbody></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP CRIANÇA -->
+  <div id="overlay-crianca" class="overlay">
+    <div class="popup">
+      <span class="fechar" onclick="fecharPopupCrianca()">×</span>
+      <h3 id="popup-crianca-titulo">Nova Criança</h3>
+      <div class="form-group">
+        <label>Nome</label>
+        <input type="text" id="input-nome" placeholder="Nome da criança">
+      </div>
+      <div class="form-group">
+        <label>Idade</label>
+        <div id="botoes-idade"></div>
+        <input type="hidden" id="input-idade" value="">
+      </div>
+      <div class="form-group" id="grupo-edit-container" style="display:none;">
+        <label>Grupo</label>
+        <select id="input-grupo-edicao">
+          <option value="1-5">1-5 anos</option>
+          <option value="6-9">6-9 anos</option>
+          <option value="10-12">10-12 anos</option>
+        </select>
+      </div>
+      <div class="popup-actions">
+        <button class="btn btn-outline" onclick="fecharPopupCrianca()">Cancelar</button>
+        <button class="btn btn-primary" onclick="salvarCrianca()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP PONTOS -->
+  <div id="overlay-pontos" class="overlay" data-operacao="adicionar">
+    <div class="popup">
+      <span class="fechar" onclick="fecharPopupPontos()">×</span>
+      <h3 id="popup-pontos-titulo">Adicionar Potências</h3>
+      <input type="hidden" id="pont-id">
+      <input type="hidden" id="pont-operacao" value="adicionar">
+      <div class="periodos">
+        <button class="periodo-btn ativo" onclick="selPeriodo('manha')">Manhã</button>
+        <button class="periodo-btn" onclick="selPeriodo('noite')">Noite</button>
+      </div>
+      <div id="itens-pontuacao"></div>
+      <div class="total-box">
+        <span>Total a <span id="texto-total">adicionar</span>:</span>
+        <span id="valor-total">0</span> Potências
+      </div>
+      <div class="popup-actions">
+        <button class="btn btn-outline" onclick="fecharPopupPontos()">Sair</button>
+        <button class="btn btn-primary" id="btn-salvar-pontos" onclick="salvarPontos()">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POPUP CONFIG ITENS -->
+  <div id="overlay-config" class="overlay">
+    <div class="popup">
+      <span class="fechar" onclick="fecharConfigItens()">×</span>
+      <h3 id="config-titulo">Configurar Itens - Adicionar</h3>
+      <input type="hidden" id="config-tipo" value="adicionar">
+      <div class="config-toggle">
+        <button class="btn btn-outline btn-sm" id="cfg-add-btn" onclick="toggleConfigItens('adicionar')">Adicionar</button>
+        <button class="btn btn-outline btn-sm" id="cfg-rem-btn" onclick="toggleConfigItens('retirar')">Retirar</button>
+      </div>
+      <div id="itens-config-lista"></div>
+      <div class="novo-item">
+        <input type="text" id="input-novo-item" placeholder="Nome do item">
+        <input type="number" id="input-valor-item" placeholder="Valor">
+        <button class="btn btn-primary btn-sm" onclick="adicionarNovoItem()">+</button>
+      </div>
+      <div class="popup-actions">
+        <button class="btn btn-outline" onclick="fecharConfigItens()">Sair</button>
+        <button class="btn btn-primary" onclick="salvarConfigItens()">Salvar Configuração</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

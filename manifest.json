@@ -1,0 +1,1 @@
+{"name": "Potência • Ministério Infantil", "short_name": "Potência", "description": "Sistema de pontos POTÊNCIA para o ministério infantil da igreja", "start_url": ".", "display": "standalone", "background_color": "#f5f2fb", "theme_color": "#3c1a5c", "orientation": "portrait", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}]}

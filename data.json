@@ -1,0 +1,67 @@
+{
+  "usuarios": [
+    {
+      "nome": "JOAB",
+      "perfil": "superadministrador"
+    }
+  ],
+  "grupos": {
+    "1-5": [],
+    "6-9": [],
+    "10-12": []
+  },
+  "itensAdd": [
+    {
+      "id": "presenca",
+      "nome": "Presença",
+      "valor": 2
+    },
+    {
+      "id": "biblia",
+      "nome": "Bíblia",
+      "valor": 2
+    },
+    {
+      "id": "versiculos",
+      "nome": "Versículos",
+      "valor": 2
+    },
+    {
+      "id": "atividades",
+      "nome": "Atividades",
+      "valor": 8
+    },
+    {
+      "id": "convidados",
+      "nome": "Convidados",
+      "valor": 10
+    }
+  ],
+  "itensRetirar": [
+    {
+      "id": "presenca",
+      "nome": "Presença",
+      "valor": 2
+    },
+    {
+      "id": "biblia",
+      "nome": "Bíblia",
+      "valor": 2
+    },
+    {
+      "id": "versiculos",
+      "nome": "Versículos",
+      "valor": 2
+    },
+    {
+      "id": "atividades",
+      "nome": "Atividades",
+      "valor": 8
+    },
+    {
+      "id": "convidados",
+      "nome": "Convidados",
+      "valor": 10
+    }
+  ]
+}
